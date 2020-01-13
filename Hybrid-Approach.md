@@ -14,7 +14,9 @@ As the Intershop PWA is a relatively new project of Intershop, not all features 
 
 Also, migration projects could consider moving available functionality to the Angular storefront and leaving highly customized features in the realm of ISML and Pipelines. Migrations to the PWA can be started as small projects and incrementally be expanded as more and more functionality is moved to Angular code.
 
-# Current Deployment
+# Status Quo
+
+## Current Deployment of Angular Storefront
 
 Our current deployment works like this:
 
@@ -32,4 +34,32 @@ Our current deployment works like this:
 
 6. The Angular Client Application is started up in the browser.
 
-7. Once booted up, additional REST Calls are directed straight to the ICM.
+7. Once booted up, additional REST Calls are directed straight to the ICM and the PWA acts as a single-page application. No further HTML pages are requested.
+
+## Current deployment of Responsive Starter Store
+
+The Responsive Starter Store acts like a typical JSP-Server. Complete pages are retrieved from the server almost every time. This means that the server roundtrip is executed and it can be redirected by a forward proxy quite easily.
+
+# Requirements
+
+## Scenarios
+
+Given the following example:
+The shopping experience should be handled by the PWA and MyAccount functionality should be handled by the ICM. Sessions are synchronized and remembered between the two systems (no further login required).
+
+1. It should be possible to redirect from PWA to ICM.
+  
+   i.e. User is shopping and navigates into MyAccount section.
+
+2. It should be possible to redirect from ICM to PWA.
+  
+   i.e. User is in MyAccount section and clicks on a product link on order.
+
+3. Initial link to MyAccount should land at ICM.
+
+   i.e. User bookmarked link to MyAccount and navigates directly to it.
+
+4. Initial link to Product should land at PWA.
+
+   i.e. User bookmarked link to product on order in MyAccount and navigates directly to it.
+
