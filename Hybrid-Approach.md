@@ -42,7 +42,7 @@ The Responsive Starter Store acts like a typical JSP-Server. Complete pages are 
 
 # Requirements
 
-## Scenarios
+## Functional
 
 Given the following example:
 The shopping experience should be handled by the PWA and MyAccount functionality should be handled by the ICM. Sessions are synchronized and remembered between the two systems (no further login required).
@@ -63,3 +63,25 @@ The shopping experience should be handled by the PWA and MyAccount functionality
 
    i.e. User bookmarked link to product on order in MyAccount and navigates directly to it.
 
+## Non-Functional
+
+- It should be easily maintainable.
+
+# Discussion of Possible Solution
+
+## Prerequisites
+
+### Is it possible to break out of the PWA and redirect to a different URL?
+
+Yes, be using `href` links on the HTML template. It is also possible to do it programmatically with [`Location.assign()`](https://developer.mozilla.org/en-US/docs/Web/API/Location/assign).
+
+### How would one decide to PWA or ICM depending on the URL?
+
+This should be doable by a switch in any reverse proxy of our current deployment. We have:
+
+- nginx (via static configuration)
+- express.js (via framework with nodejs)
+
+## Architecture
+
+![Possible Solution](Hybrid-Approach-Possible-Solution.svg)
