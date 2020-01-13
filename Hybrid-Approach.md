@@ -103,3 +103,8 @@ This way the ICM also does not need to know about its PWA counterpart.
 ### Open Questions
 
 - Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
+
+### Open Concerns
+
+- ICM routes can be customized
+- PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
