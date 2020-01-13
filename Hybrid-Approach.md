@@ -96,6 +96,10 @@ With this solution no additional architecture is needed. However, routes must al
 
 The main player in this solution is an additional **mapping library** that is used by both the Angular client application as well as the express.js reverse proxy. In here it is encoded how to transform URLs from PWA into ICM pattern and vice versa. This library also defines which pages are handled by which system.
 
-As a single source of truth for this concern, it can be used in the Angular router to decide when to leave the PWA and it is the called as the main switch in the express.js server to decide which service to delegate to.
+As a single source of truth for this concern, it can be used in the Angular router to decide when to leave the PWA and it is called as the main switch in the express.js server to decide which service to delegate to (either via redirect or as proxy).
 
 This way the ICM also does not need to know about its PWA counterpart.
+
+### Open Questions
+
+- Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
