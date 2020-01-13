@@ -67,7 +67,7 @@ The shopping experience should be handled by the PWA and MyAccount functionality
 
 - It should be easily maintainable.
 
-# Discussion of Possible Solution
+# Discussion of Possible Solutions
 
 ## Prerequisites
 
@@ -82,6 +82,20 @@ This should be doable by a switch in any reverse proxy of our current deployment
 - nginx (via static configuration)
 - express.js (via framework with nodejs)
 
-## Architecture
+## Solution #1
+
+We could use the URL Rewriting feature of the ICM to rewrite URLs, that should be handled by the PWA in the PWA format. A reverse proxy (one of the current ones) then handles the decision to either route to the PWA or to route to the ICM. This way one direction is clear.
+
+If the current user is in the PWA realm and wants to switch to the ICM realm, an additional service could set hard references to the ICM with browser APIs and leave the PWA.
+
+With this solution no additional architecture is needed. However, routes must always be synchronized between the two implementation points. Also, there are always two different language or configuration formats the rules have to be synchronized. This does not look like an easy maintainable solution.
+
+## Solution #2
 
 ![Possible Solution](Hybrid-Approach-Possible-Solution.svg)
+
+The main player in this solution is an additional **mapping library** that is used by both the Angular client application as well as the express.js reverse proxy. In here it is encoded how to transform URLs from PWA into ICM pattern and vice versa. This library also defines which pages are handled by which system.
+
+As a single source of truth for this concern, it can be used in the Angular router to decide when to leave the PWA and it is the called as the main switch in the express.js server to decide which service to delegate to.
+
+This way the ICM also does not need to know about its PWA counterpart.

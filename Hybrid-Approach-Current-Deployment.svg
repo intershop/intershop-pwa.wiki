@@ -179,7 +179,7 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="0.98994949"
-     inkscape:cx="598.27637"
+     inkscape:cx="528.80451"
      inkscape:cy="142.37759"
      inkscape:document-units="mm"
      inkscape:current-layer="layer1"
@@ -207,7 +207,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -216,8 +216,14 @@
      inkscape:groupmode="layer"
      id="layer1"
      transform="translate(-2.7548254,-43.451041)">
+    <path
+       style="fill:#ffffff;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;fill-opacity:1"
+       d="M 230.1875,53.583333 V 66.8125 h -47.625 l -7.9375,5.291667 V 66.8125 h -5.29167 V 53.583333 Z"
+       id="path867"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cccccccc" />
     <rect
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.94868326;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.94868326;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect817"
        width="23.812494"
        height="23.812498"
@@ -229,7 +235,7 @@
        id="path819"
        inkscape:connector-curvature="0" />
     <rect
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect821"
        width="55.5625"
        height="23.8125"
@@ -247,7 +253,7 @@
          y="89.43644"
          style="text-align:center;text-anchor:middle;stroke-width:0.26458332">nginx</tspan></text>
     <rect
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect821-5"
        width="55.5625"
        height="23.8125"
@@ -275,14 +281,8 @@
          y="61.544987"
          style="font-size:4.93888903px;text-align:center;text-anchor:middle;stroke-width:0.26458332"
          id="tspan854">express.js + Universal</tspan></text>
-    <path
-       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-       d="M 230.1875,53.583333 V 66.8125 h -47.625 l -7.9375,5.291667 V 66.8125 h -5.29167 V 53.583333 Z"
-       id="path867"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccc" />
     <rect
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="rect821-5-0"
        width="55.5625"
        height="23.8125"
@@ -335,7 +335,7 @@
        id="path1752"
        inkscape:connector-curvature="0" />
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070"
        cx="54.841278"
        cy="71.705284"
@@ -352,7 +352,7 @@
          y="74.27877"
          style="font-size:7.05555534px;text-align:center;text-anchor:middle;stroke-width:0.26458332">1</tspan></text>
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070-2"
        cx="142.12691"
        cy="71.999413"
@@ -369,7 +369,7 @@
          y="74.572899"
          style="font-size:7.05555534px;text-align:center;text-anchor:middle;stroke-width:0.26458332">2</tspan></text>
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070-7"
        cx="219.31139"
        cy="101.15461"
@@ -386,7 +386,7 @@
          y="103.7281"
          style="font-size:7.05555534px;text-align:center;text-anchor:middle;stroke-width:0.26458332">3</tspan></text>
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070-27"
        cx="141.9926"
        cy="101.50381"
@@ -403,7 +403,7 @@
          y="104.0773"
          style="font-size:7.05555534px;text-align:center;text-anchor:middle;stroke-width:0.26458332">4</tspan></text>
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070-71"
        cx="54.757992"
        cy="101.69049"
@@ -437,7 +437,7 @@
          y="91.539787"
          style="font-size:7.05555534px;text-align:center;text-anchor:middle;stroke-width:0.26458332">6</tspan></text>
     <circle
-       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        id="path2070-1-7"
        cx="118.76701"
        cy="124.94025"
