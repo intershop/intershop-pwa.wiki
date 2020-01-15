@@ -125,3 +125,8 @@ This way the ICM also does not need to know about its PWA counterpart.
 - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
 - sitemap.xml handling must build on to of this
 - E-Mail links should also be redirected correctly
+
+### Implications of solution
+
+- It seems that breaking out of the PWA into the ICM does not work with an installed service worker, as it wants to handle all routing on that domain. Not sure why. INVESTIGATE!
+
