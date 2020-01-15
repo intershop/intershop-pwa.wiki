@@ -82,6 +82,12 @@ This should be doable by a switch in any reverse proxy of our current deployment
 - nginx (via static configuration)
 - express.js (via framework with nodejs)
 
+### Running ICM with HTTPS only possible?
+
+Yes, add `SecureAccessOnly=true` to SERVER/share/system/config/cluster/appserver.properties.
+
+See [Online Help](https://docs.intershop.com/icm/7.10/olh/oma/en/search.html?searchQuery=SecureAccessOnly).
+
 ## Solution #1
 
 We could use the URL Rewriting feature of the ICM to rewrite URLs, that should be handled by the PWA in the PWA format. A reverse proxy (one of the current ones) then handles the decision to either route to the PWA or to route to the ICM. This way one direction is clear.
@@ -104,7 +110,18 @@ This way the ICM also does not need to know about its PWA counterpart.
 
 - Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
 
+| | ICM | PWA |
+| --- | --- | --- |
+| Home | /INTERSHOP/.../Default-Start | /*home* |
+| PDP | /INTERSHOP/.../*ViewProduct-Start*?SKU=**7967589** | /*product*/**7967589** |
+| Category | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Cameras-Camcorders**&CategoryName=Cameras-Camcorders | / /*category*/**Cameras-Camcorders** |
+| | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Home-Entertainment**&CategoryName=**1584** | /*category*/**Home-Entertainment**.220.**1584** |
+| Login | INTERSHOP/.../*ViewUserAccount-ShowLogin* | /*login*
+
+
 ### Open Concerns
 
 - ICM routes can be customized
 - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
+- sitemap.xml handling must build on to of this
+- E-Mail links should also be redirected correctly
