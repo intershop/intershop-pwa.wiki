@@ -75,6 +75,26 @@ The shopping experience should be handled by the PWA and MyAccount functionality
 
 Yes, be using `href` links on the HTML template. It is also possible to do it programmatically with [`Location.assign()`](https://developer.mozilla.org/en-US/docs/Web/API/Location/assign).
 
+```typescript
+  @Effect({ dispatch: false })
+  redirectToICM$ = this.router.events.pipe(
+    filter(() => isPlatformBrowser(this.platformId)),
+    filter(event => event instanceof NavigationStart),
+    map((event: NavigationStart) => event.url),
+    withLatestFrom(
+      this.store$.pipe(select(getICMChannel)),
+      this.store$.pipe(select(getICMApplication)),
+      this.store$.pipe(select(getCurrentLocale))
+    ),
+    tap(([url, channel, application, locale]) => {
+      const base = `/INTERSHOP/web/WFS/${channel}/${locale.lang}/${application}/${locale.currency}/`;
+      if (url === '/home') {
+        location.assign(base + 'Default-Start');
+      }
+    })
+  );
+```
+
 ### How would one decide to PWA or ICM depending on the URL?
 
 This should be doable by a switch in any reverse proxy of our current deployment. We have:
@@ -82,11 +102,46 @@ This should be doable by a switch in any reverse proxy of our current deployment
 - nginx (via static configuration)
 - express.js (via framework with nodejs)
 
+For express.js it would look like this:
+
+```typescript
+// PWA -> ICM (initial link)
+app.use('*', (req, res, next) => {
+  if (req.originalUrl.startsWith('/home')) {
+    res.redirect('/INTERSHOP/web/WFS/inSPIRED-inTRONICS-Site/en_US/-/USD/Default-Start');
+  } else {
+    next();
+  }
+});
+
+...
+const icmProxy = proxy(ICM_BASE_URL, {...
+...
+
+// ICM -> PWA (both initial and subsequent links)
+app.use('/INTERSHOP', (req, res, next) => {
+  const product = /([^\/]+)\/([^\/]+)\/[^\/]+\/[^\/]+\/ViewProduct-Start.*SKU=(.+?)(\&|$)/.exec(req.originalUrl);
+  if (product) {
+    const channel = product[1];
+    const lang = product[2];
+    const sku = product[3];
+
+    res.redirect(`/product/${sku};channel=${channel};lang=${lang};redirect=1`);
+  } else {
+    icmProxy(req, res, next);
+  }
+});
+```
+
 ### Running ICM with HTTPS only possible?
 
 Yes, add `SecureAccessOnly=true` to SERVER/share/system/config/cluster/appserver.properties.
 
 See [Online Help](https://docs.intershop.com/icm/7.10/olh/oma/en/search.html?searchQuery=SecureAccessOnly).
+
+### Synchronize Basket, User, ... ?
+
+Available with 7.10.16.1.
 
 ## Solution #1
 
@@ -123,7 +178,7 @@ This way the ICM also does not need to know about its PWA counterpart.
 
 - ICM routes can be customized
 - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
-- sitemap.xml handling must build on to of this
+- sitemap.xml handling must build on top of this
 - E-Mail links should also be redirected correctly
 
 ### Implications of solution
