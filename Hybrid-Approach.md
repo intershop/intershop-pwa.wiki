@@ -143,7 +143,7 @@ See [Online Help](https://docs.intershop.com/icm/7.10/olh/oma/en/search.html?sea
 
 Available with 7.10.16.1.
 
-## Solution #1
+## Solution #1 - rejected
 
 We could use the URL Rewriting feature of the ICM to rewrite URLs, that should be handled by the PWA in the PWA format. A reverse proxy (one of the current ones) then handles the decision to either route to the PWA or to route to the ICM. This way one direction is clear.
 
@@ -151,7 +151,7 @@ If the current user is in the PWA realm and wants to switch to the ICM realm, an
 
 With this solution no additional architecture is needed. However, routes must always be synchronized between the two implementation points. Also, there are always two different language or configuration formats the rules have to be synchronized. This does not look like an easy maintainable solution.
 
-## Solution #2
+## Solution #2 - approved
 
 ![Possible Solution](Hybrid-Approach-Possible-Solution.svg)
 
@@ -161,9 +161,9 @@ As a single source of truth for this concern, it can be used in the Angular rout
 
 This way the ICM also does not need to know about its PWA counterpart.
 
-### Open Questions
+## Mapping Library Requirements
 
-- Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
+> Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
 
 | | ICM | PWA |
 | --- | --- | --- |
@@ -174,14 +174,13 @@ This way the ICM also does not need to know about its PWA counterpart.
 | Login | INTERSHOP/.../*ViewUserAccount-ShowLogin* | /*login*
 
 
-### Open Concerns
+## Open Concerns
 
 - ICM routes can be customized
 - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
 - sitemap.xml handling must build on top of this
 - E-Mail links should also be redirected correctly
 
-### Implications of solution
+## Implications of solution
 
-- It seems that breaking out of the PWA into the ICM does not work with an installed service worker, as it wants to handle all routing on that domain. Not sure why. INVESTIGATE!
-
+- It seems that breaking out of the PWA into the ICM does not work with an installed service worker, as it wants to handle all routing on that domain and links itself into the browser.
