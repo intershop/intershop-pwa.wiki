@@ -202,6 +202,8 @@ const table = [
 ]
 ```
 
+Format given with regular expressions using [named capture groups](https://2ality.com/2017/05/regexp-named-capture-groups.html#replace()-and-named-capture-groups).
+
 ### Cases
 
 - incoming ICM must be routed to PWA
