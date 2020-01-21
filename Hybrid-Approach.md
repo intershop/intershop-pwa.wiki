@@ -224,13 +224,16 @@ Format given with regular expressions using [named capture groups](https://2alit
   - do nothing
 
 
-## Open Concerns
+## Open Concerns/questions
 
 - ICM routes can be customized
 - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
 - sitemap.xml handling must build on top of this
 - E-Mail links should also be redirected correctly
+- Should this mapping library also be used in the Angular routing?
+  - routes would not have to be managed twice.
+  - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
 
 ## Implications of solution
 
-- It seems that breaking out of the PWA into the ICM does not work with an installed service worker, as it wants to handle all routing on that domain and links itself into the browser.
+- It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
