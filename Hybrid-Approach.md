@@ -163,7 +163,7 @@ This way the ICM also does not need to know about its PWA counterpart.
 
 ## Mapping Library Requirements
 
-> Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
+### Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
 
 | | ICM | PWA |
 | --- | --- | --- |
@@ -172,6 +172,13 @@ This way the ICM also does not need to know about its PWA counterpart.
 | Category | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Cameras-Camcorders**&CategoryName=Cameras-Camcorders | / /*category*/**Cameras-Camcorders** |
 | | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Home-Entertainment**&CategoryName=**1584** | /*category*/**Home-Entertainment**.220.**1584** |
 | Login | INTERSHOP/.../*ViewUserAccount-ShowLogin* | /*login*
+
+### converting application-specific data
+
+/INTERSHOP/web/WFS/*inSPIRED-inTRONICS-Site*/**en_US**/*-*/USD/**ViewProduct-Start**?SKU=*8182790134363*
+
+->
+/**product**/*8182790134363*;channel=*inSPIRED-inTRONICS-Site*;lang=**en_US**;application=*-*;redirect=1
 
 
 ## Open Concerns
