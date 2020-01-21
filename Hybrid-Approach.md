@@ -180,6 +180,47 @@ This way the ICM also does not need to know about its PWA counterpart.
 ->
 /**product**/*8182790134363*;channel=*inSPIRED-inTRONICS-Site*;lang=**en_US**;application=*-*;redirect=1
 
+### mapping table
+
+```typescript
+const ICM_CONFIG='/INTERSHOP/web/WFS/<channel>/<lang>/<application>/USD'
+const PWA_CONFIG=';channel=<channel>;lang=<lang>;application=<application>;redirect=1'
+
+const table = [
+  {
+    id: 'Home',
+    icm: `${ICM_CONFIG}/Default-Start`,
+    pwa: `/home${PWA_CONFIG}`,
+    handledBy: 'icm' | 'pwa'
+  },
+  {
+    id: 'PDP',
+    icm: `${ICM_CONFIG}/ViewProduct-Start?SKU=<sku>`,
+    pwa: `/product/<sku>${PWA_CONFIG}`,
+    handledBy: 'icm' | 'pwa'
+  },
+]
+```
+
+### Cases
+
+- incoming ICM must be routed to PWA
+  - default parameters from url
+  - specific parameters from url
+  - redirect
+- incoming PWA must be routed to ICM
+  - default parameters from environment
+  - specific parameters from url
+  - redirect
+- PWA must route to ICM
+  - default parameters from state
+  - specific parameters from url
+  - Location.assign
+- incoming ICM must be routed to ICM
+  - do nothing
+- incoming PWA must be routed to PWA
+  - do nothing
+
 
 ## Open Concerns
 
