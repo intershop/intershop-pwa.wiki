@@ -202,7 +202,7 @@ const table = [
 ]
 ```
 
-Format given with regular expressions using [named capture groups](https://2ality.com/2017/05/regexp-named-capture-groups.html#replace()-and-named-capture-groups).
+Format given with regular expressions using [named capture groups](https://2ality.com/2017/05/regexp-named-capture-groups.html#replace()-and-named-capture-groups). So one regex for matching the URL and one string for routing to that URL.
 
 ### Cases
 
@@ -233,6 +233,10 @@ Format given with regular expressions using [named capture groups](https://2alit
 - Should this mapping library also be used in the Angular routing?
   - routes would not have to be managed twice.
   - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
+- Configuration Nightmare?!
+  - Multi-Site & Multi-Theme
+  - ICM available through nginx (we'll probably remove this one)
+  - nginx does caching and pagespeed optimizations -> disable for ICM?
 
 ## Implications of solution
 
