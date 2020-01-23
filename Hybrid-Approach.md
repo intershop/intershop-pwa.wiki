@@ -233,10 +233,11 @@ Format given with regular expressions using [named capture groups](https://2alit
 - Should this mapping library also be used in the Angular routing?
   - routes would not have to be managed twice.
   - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
+  --> No, it will be an additional functionality
 - Configuration Nightmare?!
   - Multi-Site & Multi-Theme
   - ICM available through nginx (we'll probably remove this one)
-  - nginx does caching and pagespeed optimizations -> disable for ICM?
+  - nginx does caching and pagespeed optimizations -> disable for ICM!
 
 ## Implications of solution
 
