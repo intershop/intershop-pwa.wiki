@@ -239,6 +239,52 @@ Format given with regular expressions using [named capture groups](https://2alit
   - ICM available through nginx (we'll probably remove this one)
   - nginx does caching and pagespeed optimizations -> disable for ICM!
 
+## Setup for Testing
+
+Everything HTTPS!!
+
+### ICM
+
+```bash
+docker run -d --restart always --tty \
+           --name intershop7-devenv-hybrid \
+           --publish 5322:8081 \
+           --publish 5323:8444 \
+           --env HOST=jxdhoffmann.dhcp.j.ad.intershop.net \
+           --env HTTP_PORT=5322 \
+           --env HTTPS_PORT=5300 \
+           --env SECURE_ONLY=true \
+           registry.intershop.de/ispwa/intershop7-devenv/master/a_responsive
+```
+
+- ICM must point to nginx host, in this case `https://jxdhoffmann.dhcp.j.ad.intershop.net:5300` (set `intershop.WebServerSecureURL` in `server/share/system/config/cluster/appserver.properties`). This is used for generating links, where the incoming host cannot be determined.
+- ICM must run in secure-only mode (see [SecureAccessOnly](#running-icm-with-https-only-possible))
+
+### Universal Server
+
+```bash
+ICM_BASE_URL=https://jxdhoffmann.dhcp.j.ad.intershop.net:5323 TRUST_ICM=true PROXY_ICM=true LOGGING=true SSL=true PORT=5301 npm run start
+```
+
+- `ICM_BASE_URL` points to ICM https port.
+
+  - this implies (for demo scenarios with a self-signed certificate) that you have to set `TRUST_ICM=true`
+
+### nginx
+
+```bash
+docker build -t my_nginx nginx && \
+docker run -it -p 5300:443 \
+           -e UPSTREAM_PWA=https://jxdhoffmann.dhcp.j.ad.intershop.net:5301 \
+           -e PWA_1_SUBDOMAIN=b2c \
+           -e PWA_1_CHANNEL=inSPIRED-inTRONICS-Site \
+           -e PWA_1_THEME=blue \
+           -e PWA_1_LANG=de_DE \
+           -v <full-path-to>/dist/server.crt:/etc/nginx/server.crt \
+           -v <full-path-to>/dist/server.key:/etc/nginx/server.key \
+           my_nginx:latest
+```
+
 ## Implications of solution
 
 - It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
