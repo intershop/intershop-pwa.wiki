@@ -285,6 +285,17 @@ docker run -it -p 5300:443 \
            my_nginx:latest
 ```
 
+## Testing with ICM URL Rewriting
+
+- Setup URL Rewriting: see [Cookbook - URL Rewriting](https://support.intershop.com/kb/index.php/Display/28R955), recipe 6 *Develop and Debug URL Rewriting*.
+
+- edit `./server/share/system/config/cluster/domainsplittings.xml` to include your hostname.
+
+Now some default rewrites are active. Interesting for Testing:
+- https://host/ -> Home Page
+- https://host/Computers/1835/151/ -> Family Page / Category Page
+- https://host/Computers/1835/151/microsoft-surface-laptop-zid201807204-02 -> PDP for SKU 201807204-02
+
 ## Implications of solution
 
 - It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
