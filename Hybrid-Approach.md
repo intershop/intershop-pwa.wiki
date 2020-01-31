@@ -263,7 +263,7 @@ docker run -d --restart always --tty \
 ### Universal Server
 
 ```bash
-ICM_BASE_URL=https://jxdhoffmann.dhcp.j.ad.intershop.net:5323 TRUST_ICM=true PROXY_ICM=true LOGGING=true SSL=true PORT=5301 npm run start
+ICM_BASE_URL=https://jxdhoffmann.dhcp.j.ad.intershop.net:5323 TRUST_ICM=true SSR_HYBRID=true LOGGING=true SSL=true PORT=5301 npm run start
 ```
 
 - `ICM_BASE_URL` points to ICM https port.
