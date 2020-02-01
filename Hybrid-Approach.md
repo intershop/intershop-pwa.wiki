@@ -223,22 +223,6 @@ Format given with regular expressions using [named capture groups](https://2alit
 - incoming PWA must be routed to PWA
   - do nothing
 
-
-## Open Concerns/questions
-
-- ICM routes can be customized
-- PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
-- sitemap.xml handling must build on top of this
-- E-Mail links should also be redirected correctly
-- Should this mapping library also be used in the Angular routing?
-  - routes would not have to be managed twice.
-  - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
-  --> No, it will be an additional functionality
-- Configuration Nightmare?!
-  - Multi-Site & Multi-Theme
-  - ICM available through nginx (we'll probably remove this one)
-  - nginx does caching and pagespeed optimizations -> disable for ICM!
-
 ## Setup for Testing
 
 Everything HTTPS!!
@@ -295,6 +279,23 @@ Now some default rewrites are active. Interesting for Testing:
 - https://host/ -> Home Page
 - https://host/Computers/1835/151/ -> Family Page / Category Page
 - https://host/Computers/1835/151/microsoft-surface-laptop-zid201807204-02 -> PDP for SKU 201807204-02
+
+## Open Concerns/questions
+
+- sitemap.xml handling must build on top of this
+- :warning: E-Mail links should also be redirected correctly
+- :heavy_check_mark: Should this mapping library also be used in the Angular routing?
+  - routes would not have to be managed twice.
+  - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
+  --> **No, it will be an additional functionality**
+- Configuration Nightmare?!
+  - Multi-Site & Multi-Theme :heavy_check_mark:
+  - ICM available through nginx (we'll probably remove this one) :heavy_check_mark:
+  - nginx does caching and pagespeed optimizations -> disable for ICM! :heavy_check_mark:
+- :warning: URL Rewriting
+  - ICM routes can be customized
+  - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
+  - How far are we going with this? Usually rewritten URLs are only important for SEO, so covering the Shopping Experience would be enough?
 
 ## Implications of solution
 
