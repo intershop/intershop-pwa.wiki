@@ -296,6 +296,9 @@ Now some default rewrites are active. Interesting for Testing:
   - ICM routes can be customized
   - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
   - How far are we going with this? Usually rewritten URLs are only important for SEO, so covering the Shopping Experience would be enough?
+- :warning: Proxy vs. Redirect
+  - redirect might reduce SEO ranking of pages, but if used on non-indexed sites, effect would be irrelevant
+  - proxy impl possible (i.e. showing ICM pages while URL in browser is PWA), but more complicated
 
 ## Implications of solution
 
