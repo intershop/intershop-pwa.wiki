@@ -280,10 +280,85 @@ Now some default rewrites are active. Interesting for Testing:
 - https://host/Computers/1835/151/ -> Family Page / Category Page
 - https://host/Computers/1835/151/microsoft-surface-laptop-zid201807204-02 -> PDP for SKU 201807204-02
 
+Express.js has to be set up to proxy routes to ICM:
+- example for Category/Family Pages and PDP:
+```diff
+diff --git a/server.ts b/server.ts
+index 92c88b7..102f850 100644
+--- a/server.ts
++++ b/server.ts
+@@ -215,6 +215,8 @@ if (process.env.SSR_HYBRID) {
+ if (process.env.PROXY_ICM || process.env.SSR_HYBRID) {
+   console.log("making ICM available for all requests to '/INTERSHOP'");
+   app.use('/INTERSHOP', icmProxy);
++  app.use(/^\/(Computers|Cameras-Camcorders|Home-Entertainment|Specials).*$/, icmProxy);
++  app.use(/^\/.*-zid.*/, icmProxy);
+ }
+```
+
+- additional routes for Content Pages (i.e. `/helpdesk`) would also have to be defined
+
+nginx must be configured to pass through those routes, not adding multi channel configuration to them:
+
+```diff
+diff --git a/nginx/channel.conf.tmpl b/nginx/channel.conf.tmpl
+index 478ab13..b02e517 100644
+--- a/nginx/channel.conf.tmpl
++++ b/nginx/channel.conf.tmpl
+@@ -2,8 +2,17 @@ server {
+     server_name ~^$SUBDOMAIN\..+$;
+     include /etc/nginx/conf.d/listen.conf;
+
+-    # let ICM handle everything ICM related
+-    location ~* ^/INTERSHOP.*$ {
++    location ~* ^/.*-zid.*$ {
++        proxy_set_header Host $http_host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        add_header X-Cache-Status IGNORE;
++
++        proxy_pass $UPSTREAM_PWA;
++    }
++
++    location ~* ^/(INTERSHOP|Computers|Cameras-Camcorders|Home-Entertainment|Specials).*$ {
+         proxy_set_header Host $http_host;
+         proxy_set_header X-Real-IP $remote_addr;
+         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+```
+
+Mapping table has to be adapted:
+
+```diff
+diff --git a/src/hybrid/default-url-mapping-table.ts b/src/hybrid/default-url-mapping-table.ts
+index 1d81019..4272707 100644
+--- a/src/hybrid/default-url-mapping-table.ts
++++ b/src/hybrid/default-url-mapping-table.ts
+@@ -25,7 +25,7 @@ export interface HybridMappingEntry {
+  *  - application
+  *  - currency
+  */
+-export const ICM_WEB_URL = '/INTERSHOP/web/WFS/$<channel>/$<lang>/$<application>/$<currency>';
++export const ICM_WEB_URL = '';
+
+ /**
+  * Mapping table for running PWA and ICM in parallel
+@@ -42,7 +42,8 @@ export const HYBRID_MAPPING_TABLE: HybridMappingEntry[] = [
+   {
+     id: 'PDP',
+     icm: `${ICM_CONFIG_MATCH}/ViewProduct-Start.*(\\?|&)SKU=(?<sku>[\\w-]+).*$`,
+-    icmBuild: `ViewProduct-Start?SKU=$<sku>`,
++    // icmBuild: `ViewProduct-Start?SKU=$<sku>`,
++    icmBuild: `product-zid$<sku>`,
+     pwa: `^.*/product/(?<sku>[\\w-]+).*$`,
+     pwaBuild: `product/$<sku>${PWA_CONFIG_BUILD}`,
+     handledBy: 'icm',
+```
+
 ## Open Concerns/questions
 
 - sitemap.xml handling must build on top of this
-- :warning: E-Mail links should also be redirected correctly
+- E-Mail links should also be redirected correctly :heavy_check_mark:
 - :heavy_check_mark: Should this mapping library also be used in the Angular routing?
   - routes would not have to be managed twice.
   - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
@@ -292,10 +367,10 @@ Now some default rewrites are active. Interesting for Testing:
   - Multi-Site & Multi-Theme :heavy_check_mark:
   - ICM available through nginx (we'll probably remove this one) :heavy_check_mark:
   - nginx does caching and pagespeed optimizations -> disable for ICM! :heavy_check_mark:
-- :warning: URL Rewriting
-  - ICM routes can be customized
-  - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11
-  - How far are we going with this? Usually rewritten URLs are only important for SEO, so covering the Shopping Experience would be enough?
+- URL Rewriting
+  - ICM routes can be customized :heavy_check_mark:
+  - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11 :warning:
+  - How far are we going with this? Usually rewritten URLs are only important for SEO, so covering the Shopping Experience would be enough? -> Documentation should be enough :heavy_check_mark:
 - :warning: Proxy vs. Redirect
   - redirect might reduce SEO ranking of pages, but if used on non-indexed sites, effect would be irrelevant
   - proxy impl possible (i.e. showing ICM pages while URL in browser is PWA), but more complicated
