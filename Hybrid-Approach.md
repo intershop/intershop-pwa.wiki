@@ -381,6 +381,7 @@ index 1d81019..4272707 100644
 - :warning: Proxy vs. Redirect
   - redirect might reduce SEO ranking of pages, but if used on non-indexed sites, effect would be irrelevant
   - proxy impl possible (i.e. showing ICM pages while URL in browser is PWA), but more complicated
+- ⚠️ Named Capture Groups are not yet widely supported 😭 https://github.com/tc39/proposal-regexp-named-groups#implementations
 
 ## Implications of solution
 
