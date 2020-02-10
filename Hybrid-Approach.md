@@ -390,3 +390,4 @@ index 1d81019..4272707 100644
 - It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
 - redirecting search from ICM to PWA (via search field) seems not (easily) possible as this is done via POST requests and not simple URL query parameter.
 - logging out ín ICM does not answer with a redirect to homepage, so it cannot be reacted on in SSR.
+- with default ICM URLs it is not yet possible to transform URLs from *Catalog@Category* to *CategoryPath*. We need a REST API to retrieve this information. -> will come in ICM later
