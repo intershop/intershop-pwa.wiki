@@ -241,6 +241,7 @@ docker run -d --restart always --tty \
            --name intershop7-devenv-hybrid \
            --publish 5322:8081 \
            --publish 5323:8444 \
+           --publish 5324:8025 \
            --env HOST=jxdhoffmann.dhcp.j.ad.intershop.net \
            --env HTTP_PORT=5322 \
            --env HTTPS_PORT=5300 \
