@@ -381,8 +381,12 @@ index 1d81019..4272707 100644
 - :warning: Proxy vs. Redirect
   - redirect might reduce SEO ranking of pages, but if used on non-indexed sites, effect would be irrelevant
   - proxy impl possible (i.e. showing ICM pages while URL in browser is PWA), but more complicated
-- ⚠️ Named Capture Groups are not yet widely supported 😭 https://github.com/tc39/proposal-regexp-named-groups#implementations
+- :warning: Named Capture Groups are not yet widely supported :sob: https://github.com/tc39/proposal-regexp-named-groups#implementations
+  - -> Instructions for parsing pwa routes and building icm routes mustn't use this feature (done in PWA, won't work for Firefox)
+  - SSR rewriting can use this feature, as node.js supports it
 
-## Implications of solution
+## Implications/Limitations of solution
 
 - It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
+- redirecting search from ICM to PWA (via search field) seems not (easily) possible as this is done via POST requests and not simple URL query parameter.
+- logging out ín ICM does not answer with a redirect to homepage, so it cannot be reacted on in SSR.
