@@ -11,6 +11,9 @@ see also:
 German:
 - http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Eingabegeraete/Tastaturen/Dataflex-Mini-Tastatur-USB-US-International-905-sku4784530-catComputers.191.194
 
+## TODO
+- [ ] filter out URL params for matching http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01;lang=de_DE
+
 ## Open Questions
 
 - Apply new scheme to PWA? With compatibility layer?
