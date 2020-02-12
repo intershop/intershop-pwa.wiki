@@ -1,0 +1,16 @@
+# PWA URL Rewriting
+
+see also:
+- Spike [#11](https://github.com/intershop/intershop-pwa/pull/11)
+- Feature Request [#33](https://github.com/intershop/intershop-pwa/issues/33)
+- Working PR [#110](https://github.com/intershop/intershop-pwa/pull/110)
+
+## New Routes
+
+- http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-sku201807204-01-catComputers.1835.151
+
+## Open Questions
+
+- Apply new scheme to PWA? With compatibility layer?
+- include variation in URL, i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-Platin-256GB-sku201807204-01-catComputers.1835.151
+- truncate category ID and always use defaultCategory on product?
