@@ -14,3 +14,4 @@ see also:
 - Apply new scheme to PWA? With compatibility layer?
 - include variation in URL, i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-Platin-256GB-sku201807204-01-catComputers.1835.151
 - truncate category ID and always use defaultCategory on product?
+- reset current URL to canonical if they don't match? i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01
