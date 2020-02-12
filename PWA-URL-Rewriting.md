@@ -6,6 +6,7 @@ see also:
 ## New Routes
 
 - http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-sku201807204-01-catComputers.1835.151
+- http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Cameras/Action-Cameras-catCameras-Camcorders.832
 
 German:
 - http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Eingabegeraete/Tastaturen/Dataflex-Mini-Tastatur-USB-US-International-905-sku4784530-catComputers.191.194
@@ -18,3 +19,6 @@ German:
 - truncate category ID and always use defaultCategory on product?
 - reset current URL to canonical if they don't match? i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01
 - TODO: umlauts have to be transformed!
+- also transform other routes?
+  - /home -> /Startseite (any route)
+  - /page/page.aboutus -> /Ueber-Uns (CMS pages)
