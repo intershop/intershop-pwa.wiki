@@ -25,3 +25,4 @@ German:
 - also transform other routes?
   - /home -> /Startseite (any route)
   - /page/page.aboutus -> /Ueber-Uns (CMS pages)
+- encode required path information to some URL friendly format? i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/something/irrelevant-sku4784530-catComputers.191.194 -> http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/something/irrelevant/product/c2t1NDc4NDUzMC1jYXRDb21wdXRlcnMuMTkxLjE5NA==
