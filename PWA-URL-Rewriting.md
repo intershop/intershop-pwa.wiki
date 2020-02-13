@@ -12,11 +12,12 @@ German:
 - http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Eingabegeraete/Tastaturen/Dataflex-Mini-Tastatur-USB-US-International-905-sku4784530-catComputers.191.194
 
 ## TODO
-- [ ] filter out URL params for matching http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01;lang=de_DE
-- [ ] /page/page.aboutus -> /Ueber-Uns (CMS pages) - use Page Title
+- [x] filter out URL params for matching http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01;lang=de_DE
 - [x] Apply new scheme to PWA? With compatibility layer? - Yes!
 - [x] include variation in URL, i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-Platin-256GB-sku201807204-01-catComputers.1835.151
 - [x] umlauts have to be transformed! - URL encode - Angular takes care of everything. No action needed.
+- [ ] /page/page.aboutus -> /Ueber-Uns (CMS pages) - use Page Title
+- [ ] Documentation
 
 ## Open Questions
 
