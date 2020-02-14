@@ -17,6 +17,7 @@ German:
 - [x] include variation in URL, i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/Computer/Notebooks-und-PCs/Notebooks/Microsoft-Surface-Laptop-Platin-256GB-sku201807204-01-catComputers.1835.151
 - [x] umlauts have to be transformed! - URL encode - Angular takes care of everything. No action needed.
 - [ ] /page/page.aboutus -> /Ueber-Uns (CMS pages) - use Page Title
+- [ ] LineItemView.product must be ProductView
 - [ ] Documentation
 
 ## Open Questions
