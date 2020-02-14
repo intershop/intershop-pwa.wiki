@@ -25,8 +25,8 @@ German:
 - reset current URL to canonical if they don't match? i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/sku201807204-01 - **No**
 - encode required path information to some URL friendly format? - **No** i.e. http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/something/irrelevant-sku4784530-catComputers.191.194 -> http://jxdhoffmann.dhcp.j.ad.intershop.net:5400/something/irrelevant/product/c2t1NDc4NDUzMC1jYXRDb21wdXRlcnMuMTkxLjE5NA==
 - also transform other routes?
-  - /home -> /Startseite (any route) -> static routes can be handled manually
-  - /page/page.aboutus -> /Ueber-Uns (CMS pages)
+  - /home -> /Startseite (any route) -> static routes can be handled manually, so **No**
+  - :warning: /page/page.aboutus -> /Ueber-Uns (CMS pages)
     - currently there's no easy way to retrieve localized display names for CMS pages without fetching them directly.
     - list call `/cms/pages` returns
 ```
