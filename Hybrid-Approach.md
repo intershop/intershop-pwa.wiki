@@ -48,11 +48,11 @@ Given the following example:
 The shopping experience should be handled by the PWA and MyAccount functionality should be handled by the ICM. Sessions are synchronized and remembered between the two systems (no further login required).
 
 1. It should be possible to redirect from PWA to ICM.
-  
+
    i.e. User is shopping and navigates into MyAccount section.
 
 2. It should be possible to redirect from ICM to PWA.
-  
+
    i.e. User is in MyAccount section and clicks on a product link on order.
 
 3. Initial link to MyAccount should land at ICM.
@@ -66,6 +66,8 @@ The shopping experience should be handled by the PWA and MyAccount functionality
 ## Non-Functional
 
 - It should be easily maintainable.
+
+- It should not interfere as much with other features
 
 # Discussion of Possible Solutions
 
@@ -145,6 +147,7 @@ Available with 7.10.16.6.
 [Concept - Integration of Progressive Web App and inSPIRED Storefront](https://support.intershop.com/kb/index.php?c=Search&qoff=0&qtext=Concept+-+Integration+of+Progressive+Web+App+and+inSPIRED+Storefront)
 
 **server/share/system/config/cluster/appserver.properties**
+
 ```properties
 intershop.apitoken.cookie.enabled=true
 intershop.apitoken.cookie.sslmode=true
@@ -162,54 +165,59 @@ With this solution no additional architecture is needed. However, routes must al
 
 ![Possible Solution](Hybrid-Approach-Possible-Solution.svg)
 
-The main player in this solution is an additional **mapping library** that is used by both the Angular client application as well as the express.js reverse proxy. In here it is encoded how to transform URLs from PWA into ICM pattern and vice versa. This library also defines which pages are handled by which system.
+The main player in this solution is an additional **mapping table** that is used by both the Angular client application as well as the express.js reverse proxy. In here it is encoded how to transform URLs from PWA into ICM pattern and vice versa. This table also defines which pages are handled by which system.
 
 As a single source of truth for this concern, it can be used in the Angular router to decide when to leave the PWA and it is called as the main switch in the express.js server to decide which service to delegate to (either via redirect or as proxy).
 
 This way the ICM also does not need to know about its PWA counterpart.
 
-## Mapping Library Requirements
+## Mapping Table Requirements
 
 ### Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?
 
-| | ICM | PWA |
-| --- | --- | --- |
-| Home | /INTERSHOP/.../Default-Start | /*home* |
-| PDP | /INTERSHOP/.../*ViewProduct-Start*?SKU=**7967589** | /*product*/**7967589** |
-| Category | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Cameras-Camcorders**&CategoryName=Cameras-Camcorders | / /*category*/**Cameras-Camcorders** |
-| | /INTERSHOP/.../*ViewStandardCatalog-Browse*?CatalogID=**Home-Entertainment**&CategoryName=**1584** | /*category*/**Home-Entertainment**.220.**1584** |
-| Login | INTERSHOP/.../*ViewUserAccount-ShowLogin* | /*login*
+|          | ICM                                                                                                          | PWA                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| Home     | /INTERSHOP/.../Default-Start                                                                                 | /_home_                                         |
+| PDP      | /INTERSHOP/.../_ViewProduct-Start_?SKU=**7967589**                                                           | /_product_/**7967589**                          |
+| Category | /INTERSHOP/.../_ViewStandardCatalog-Browse_?CatalogID=**Cameras-Camcorders**&CategoryName=Cameras-Camcorders | /_category_/**Cameras-Camcorders**              |
+|          | /INTERSHOP/.../_ViewStandardCatalog-Browse_?CatalogID=**Home-Entertainment**&CategoryName=**1584**           | /_category_/**Home-Entertainment**.220.**1584** |
+| Login    | /INTERSHOP/.../_ViewUserAccount-ShowLogin_                                                                   | /_login_                                        |
 
 ### converting application-specific data
 
-/INTERSHOP/web/WFS/*inSPIRED-inTRONICS-Site*/**en_US**/*-*/USD/**ViewProduct-Start**?SKU=*8182790134363*
+/INTERSHOP/web/WFS/_inSPIRED-inTRONICS-Site_/**en_US**/_-_/USD/**ViewProduct-Start**?SKU=_8182790134363_
 
 ->
-/**product**/*8182790134363*;channel=*inSPIRED-inTRONICS-Site*;lang=**en_US**;application=*-*;redirect=1
+/**product**/_8182790134363_;channel=_inSPIRED-inTRONICS-Site_;lang=**en_US**;application=_-_;redirect=1
 
 ### mapping table
 
 ```typescript
-const ICM_CONFIG='/INTERSHOP/web/WFS/<channel>/<lang>/<application>/USD'
-const PWA_CONFIG=';channel=<channel>;lang=<lang>;application=<application>;redirect=1'
+const ICM_CONFIG_MATCH = `^/INTERSHOP/web/WFS/(?<channel>[\\w-]+)/(?<lang>[\\w-]+)/(?<application>[\\w-]+)/[\\w-]+`;
+const PWA_CONFIG_BUILD =
+  ";channel=$<channel>;lang=$<lang>;application=$<application>;redirect=1";
 
 const table = [
   {
-    id: 'Home',
-    icm: `${ICM_CONFIG}/Default-Start`,
-    pwa: `/home${PWA_CONFIG}`,
-    handledBy: 'icm' | 'pwa'
+    id: "Home",
+    icm: `${ICM_CONFIG_MATCH}/(Default-Start|ViewHomepage-Start).*$`,
+    pwaBuild: `home${PWA_CONFIG_BUILD}`,
+    pwa: `^/home.*$`,
+    icmBuild: `ViewHomepage-Start`,
+    handledBy: "pwa"
   },
   {
-    id: 'PDP',
-    icm: `${ICM_CONFIG}/ViewProduct-Start?SKU=<sku>`,
-    pwa: `/product/<sku>${PWA_CONFIG}`,
-    handledBy: 'icm' | 'pwa'
-  },
-]
+    id: "Product Detail Page",
+    icm: `${ICM_CONFIG_MATCH}/ViewProduct-Start.*(\\?|&)SKU=(?<sku>[\\w-]+).*$`,
+    pwaBuild: `product/$<sku>${PWA_CONFIG_BUILD}`,
+    pwa: `^.*/product/([\\w-]+).*$`,
+    icmBuild: `ViewProduct-Start?SKU=$1`,
+    handledBy: "icm"
+  }
+];
 ```
 
-Format given with regular expressions using [named capture groups](https://2ality.com/2017/05/regexp-named-capture-groups.html#replace()-and-named-capture-groups). So one regex for matching the URL and one string for routing to that URL.
+Format given with regular expressions using [named capture groups](<https://2ality.com/2017/05/regexp-named-capture-groups.html#replace()-and-named-capture-groups>). So one regex for matching the URL and one string for routing to that URL.
 
 ### Cases
 
@@ -279,17 +287,20 @@ docker run -it -p 5300:443 \
 
 ## Testing with ICM URL Rewriting
 
-- Setup URL Rewriting: see [Cookbook - URL Rewriting](https://support.intershop.com/kb/index.php/Display/28R955), recipe 6 *Develop and Debug URL Rewriting*.
+- Setup URL Rewriting: see [Cookbook - URL Rewriting](https://support.intershop.com/kb/index.php/Display/28R955), recipe 6 _Develop and Debug URL Rewriting_.
 
 - edit `./server/share/system/config/cluster/domainsplittings.xml` to include your hostname.
 
 Now some default rewrites are active. Interesting for Testing:
+
 - https://host/ -> Home Page
 - https://host/Computers/1835/151/ -> Family Page / Category Page
 - https://host/Computers/1835/151/microsoft-surface-laptop-zid201807204-02 -> PDP for SKU 201807204-02
 
 Express.js has to be set up to proxy routes to ICM:
+
 - example for Category/Family Pages and PDP:
+
 ```diff
 diff --git a/server.ts b/server.ts
 index 92c88b7..102f850 100644
@@ -363,32 +374,33 @@ index 1d81019..4272707 100644
      handledBy: 'icm',
 ```
 
-## Open Concerns/questions
+## Open Concerns/Questions
 
-- sitemap.xml handling must build on top of this
+- sitemap.xml handling must build on top of this (see [#35](https://github.com/intershop/intershop-pwa/issues/35))
 - E-Mail links should also be redirected correctly :heavy_check_mark:
-- :heavy_check_mark: Should this mapping library also be used in the Angular routing?
+- :heavy_check_mark: Should this mapping table also be used in the Angular routing?
   - routes would not have to be managed twice.
   - routing will become more difficult for ALL PWAs, even the ones not going hybrid.
-  --> **No, it will be an additional functionality**
+    --> **No, it will be an additional functionality**
 - Configuration Nightmare?!
   - Multi-Site & Multi-Theme :heavy_check_mark:
   - ICM available through nginx (we'll probably remove this one) :heavy_check_mark:
   - nginx does caching and pagespeed optimizations -> disable for ICM! :heavy_check_mark:
 - URL Rewriting
   - ICM routes can be customized :heavy_check_mark:
-  - PWA routes can be customized https://github.com/intershop/intershop-pwa/pull/11 :warning:
+  - PWA routes can be customized [#11](https://github.com/intershop/intershop-pwa/pull/11) :warning:
   - How far are we going with this? Usually rewritten URLs are only important for SEO, so covering the Shopping Experience would be enough? -> Documentation should be enough :heavy_check_mark:
-- :warning: Proxy vs. Redirect
+- Proxy vs. Redirect
   - redirect might reduce SEO ranking of pages, but if used on non-indexed sites, effect would be irrelevant
   - proxy impl possible (i.e. showing ICM pages while URL in browser is PWA), but more complicated
-- :warning: Named Capture Groups are not yet widely supported :sob: https://github.com/tc39/proposal-regexp-named-groups#implementations
-  - -> Instructions for parsing pwa routes and building icm routes mustn't use this feature (done in PWA, won't work for Firefox)
+  - -> we will stick with redirects :heavy_check_mark:
+- Named Capture Groups are not yet widely supported :sob: https://github.com/tc39/proposal-regexp-named-groups#implementations
+  - -> Instructions for parsing pwa routes and building icm routes mustn't use this feature (done in PWA, won't work for Firefox, checked via test) :heavy_check_mark:
   - SSR rewriting can use this feature, as node.js supports it
+- redirecting search from ICM to PWA (via search field) seems not (easily) possible as this is done via POST requests and not simple URL query parameter. [[INTERNAL IS-29359]](https://jira.intershop.de/browse/IS-29359)
+- logging out ín ICM does not answer with a redirect to homepage, so it cannot be reacted on in SSR. -> Ticket in ICM Backlog [[INTERNAL IS-29358]](https://jira.intershop.de/browse/IS-29358)
+- with default ICM URLs it is not yet possible to transform URLs from _Catalog@Category_ to _CategoryPath_. We need a REST API to retrieve this information. -> will come in ICM later [[INTERNAL IS-27466]](https://jira.intershop.de/browse/IS-27466)
 
 ## Implications/Limitations of solution
 
 - It seems that breaking out of the PWA into the ICM does **not work** with an installed **service worker**, as it wants to handle all routing on that domain and links itself into the browser.
-- redirecting search from ICM to PWA (via search field) seems not (easily) possible as this is done via POST requests and not simple URL query parameter.
-- logging out ín ICM does not answer with a redirect to homepage, so it cannot be reacted on in SSR.
-- with default ICM URLs it is not yet possible to transform URLs from *Catalog@Category* to *CategoryPath*. We need a REST API to retrieve this information. -> will come in ICM later
