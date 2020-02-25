@@ -1,5 +1,35 @@
 For task tracking and current status see [GitHub Project](https://github.com/intershop/intershop-pwa/projects/2).
 
+- [Motivation](#motivation)
+  - [What is the hybrid approach?](#what-is-the-hybrid-approach)
+  - [Why do we need this feature?](#why-do-we-need-this-feature)
+- [Status Quo](#status-quo)
+  - [Current Deployment of Angular Storefront](#current-deployment-of-angular-storefront)
+  - [Current deployment of Responsive Starter Store](#current-deployment-of-responsive-starter-store)
+- [Requirements](#requirements)
+  - [Functional](#functional)
+  - [Non-Functional](#non-functional)
+- [Discussion of Possible Solutions](#discussion-of-possible-solutions)
+  - [Prerequisites](#prerequisites)
+    - [Is it possible to break out of the PWA and redirect to a different URL?](#is-it-possible-to-break-out-of-the-pwa-and-redirect-to-a-different-url)
+    - [How would one decide to PWA or ICM depending on the URL?](#how-would-one-decide-to-pwa-or-icm-depending-on-the-url)
+    - [Running ICM with HTTPS only possible?](#running-icm-with-https-only-possible)
+    - [Synchronize Basket, User, ... ?](#synchronize-basket-user)
+  - [Solution #1 - rejected](#solution-1---rejected)
+  - [Solution #2 - approved](#solution-2---approved)
+  - [Mapping Table Requirements](#mapping-table-requirements)
+    - [Can **every** URL uniquely be transformed from PWA to ICM pattern and vice versa?](#can-every-url-uniquely-be-transformed-from-pwa-to-icm-pattern-and-vice-versa)
+    - [converting application-specific data](#converting-application-specific-data)
+    - [mapping table](#mapping-table)
+    - [Cases](#cases)
+  - [Setup for Testing](#setup-for-testing)
+    - [ICM](#icm)
+    - [Universal Server](#universal-server)
+    - [nginx](#nginx)
+  - [Testing with ICM URL Rewriting](#testing-with-icm-url-rewriting)
+  - [Open Concerns/Questions](#open-concernsquestions)
+  - [Implications/Limitations of solution](#implicationslimitations-of-solution)
+
 # Motivation
 
 ## What is the hybrid approach?
