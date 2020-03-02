@@ -23,10 +23,9 @@
   - updating snapshots
     - also interactive
 
-
 ## Angular TestBed
 
-- built-in Angular tooling 
+- built-in Angular tooling
 - all purpose
 - module definition
 - dependency injection definition
@@ -39,6 +38,10 @@
 - expect().toX
 - toMatchInlineSnapshot()
 - jest serializers
+
+## parameterized tests
+
+- jest.each instead of jasmine-data-provider
 
 ## ts-mockito
 
@@ -70,7 +73,7 @@
 ## HttpClientTestingModule
 
 - seldomely used
-- 
+-
 
 ## TestStore
 
@@ -89,8 +92,8 @@
 
 - Angular Testing async
   - async
-  - fakeAsync with *tick*
-- *done* callback
+  - fakeAsync with _tick_
+- _done_ callback
 - real time
   - setTimeout
 - fake time
@@ -137,14 +140,16 @@
 # Usual unit testing pitfalls
 
 - ```
-      NullInjectorError: StaticInjectorError(DynamicTestModule)[HttpClient]: 
-      StaticInjectorError(Platform: core)[HttpClient]: 
+      NullInjectorError: StaticInjectorError(DynamicTestModule)[HttpClient]:
+      StaticInjectorError(Platform: core)[HttpClient]:
         NullInjectorError: No provider for HttpClient!
   ```
+
   - service was not mocked
     - --> explain how to read it!
 
 - `TypeError: Cannot read property 'pipe' of null`
+
   - a method yielding an Observable hasn't been mocked with ts-mockito
     - --> explain how to read it!
 
@@ -168,6 +173,7 @@
         },
 
   ```
+
 # Toolbox - e2e Testing
 
 - Page Objects
