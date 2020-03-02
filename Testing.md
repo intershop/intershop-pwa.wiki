@@ -9,6 +9,8 @@
     - karma for unit-testing
     - protractor for e2e testing
     - --> maybe later
+  - customization requirements:
+    - tests should be easily adaptable in projects (if they run tests)
   - then: explain the tools in depth, link to official documentation
   - second: explain scenarios, assign tools to that
 
@@ -42,6 +44,8 @@
 ## parameterized tests
 
 - jest.each instead of jasmine-data-provider
+
+## findAllIshElements & findAllDataTestingIDs
 
 ## ts-mockito
 
@@ -106,6 +110,7 @@
 - TestBed
 - ng-mocks
 - snapshots
+- findAllIshElements & findAllDataTestingIDs
 - maybe marbles
 - time stuff
 - ts-mockito (EventEmitter)
