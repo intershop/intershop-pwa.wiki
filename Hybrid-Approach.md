@@ -169,12 +169,12 @@ app.use('/INTERSHOP', (req, res, next) => {
 
 Yes, add `SecureAccessOnly=true` to SERVER/share/system/config/cluster/appserver.properties.
 
-See [Online Help](https://docs.intershop.com/icm/7.10/olh/oma/en/search.html?searchQuery=SecureAccessOnly).
+See [Secure URL-only Server Configuration](https://docs.intershop.com/icm/7.10/olh/oma/en/search.html?searchQuery=SecureAccessOnly).
 
 ### Synchronize Basket, User, ... ?
 
 Available with 7.10.16.6.
-[Concept - Integration of Progressive Web App and inSPIRED Storefront](https://support.intershop.com/kb/index.php?c=Search&qoff=0&qtext=Concept+-+Integration+of+Progressive+Web+App+and+inSPIRED+Storefront)
+[Concept - Integration of Progressive Web App and inSPIRED Storefront](https://support.intershop.com/kb/index.php/Display/2928F6)
 
 **server/share/system/config/cluster/appserver.properties**
 
