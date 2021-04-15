@@ -4,7 +4,11 @@ kb_pwa
 kb_everyone
 kb_sync_latest_only
 -->
-## General Questions
+[General Questions](#general-questions)
+
+[PWA Functionality](#pwa-functionality)
+
+## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
 The Intershop Progressive Web App is a REST API based storefront client built on top of the Intershop Commerce Management server version 7.10. This means that the communication between the Angular-based storefront and the Intershop Commerce Management works exclusively via REST.
@@ -41,7 +45,7 @@ Yes, any kind of contribution is appreciated. Please visit [Guide - Intershop Pr
 ### How is the Intershop PWA Project Structured?
 To get a detailed overview of the Intershop Progressive Web App structure, please visit [Concept - Intershop Progressive Web App - Project Structure](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/project-structure.md).
 
-## PWA Functionality
+## PWA Functionality <a name="pwa-functionality"></a>
 
 ### Is It Possible to Implement Functionalities in the PWA that Are Available in the Responsive Starter Store?
 The PWA is still under development and therefore some features that are available in the responsive starter store are not yet included. These functions must be implemented by yourself for now.
