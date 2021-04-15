@@ -41,6 +41,56 @@ Yes, any kind of contribution is appreciated. Please visit [Guide - Intershop Pr
 ### How is the Intershop PWA Project Structured?
 To get a detailed overview of the Intershop Progressive Web App structure, please visit [Concept - Intershop Progressive Web App - Project Structure](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/project-structure.md).
 
+## PWA Functionality
+
+### Is It Possible to Implement Functionalities in the PWA that Are Available in the Responsive Starter Store?
+The PWA is still under development and therefore some features that are available in the responsive starter store are not yet included. These functions must be implemented by yourself for now.
+
+### What Is the Role of the Traditional Web Adapter in the PWA?
+In the PWA, the web adapter is used for handling and caching REST calls. It also delivers back-office CMS content components, such as images, to the PWA. The PWA is not aware of the web adapter.
+
+### Is It Possible to Manage PWA Localization Keys in the Back Office?
+The management of PWA localization keys in the back office is not yet implemented.
+Please visit [Concept - Intershop Progressive Web App - Localization](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/localization.md) for further details.
+
+### Why Is a User Not Redirected to a 404 Error Page Even If the Console Throws a 404 Error?
+Redirects are not part of the Intershop CaaS environments. Therefore, custom application code must generate the error pages and redirects.
+
+### Are There Plans to Include a Design View Capability in a PWA Setup?
+There are plans to integrate a design view into the PWA, but there is currently no release date.
+
+### How to Integrate CMS Into the Intershop Progressive Web App?
+To get an overview of the CMS integration into the Intershop Progressive Web App, please visit [Concept - Intershop Progressive Web App - CMS Integration](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/cms-integration.md).
+
+### How Does the PWA Improve the SEO?
+The PWA improves SEO by using Universal for pre-rendering complete pages. This way, the PWA is able to respond to web crawlers with full indexable page responses.
+
+Additionally, the 'express-robots-txt' library is used in the express.js server to provide a response to `robots.txt` for web crawlers.
+
+The PWA also uses the library '@ngx-meta/core' to set tags for title, description, robots, canonical links and open graph information in page headers.
+
+Please visit [Search Engine Optimization SEO](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/search-engine-optimization.md)] for further details.
+
+### Is Single Sign-On Supported in the PWA?
+Yes, the Intershop PWA support SSO with the library 'angular-oauth2oidc'. After the ICM setup with the identity provider, the `IdentitiyProvider` interface that is provided in the `IdentityProviderModule` has to be added.
+
+The configuration can be added to the Angular CLI environment files:
+
+```typescript
+identityProvider: 'MyProvider',
+identityProviders: {
+  'MyProvider': {
+    type: 'auth0',
+    domain: 'some-domain.auth0.com',
+    clientID: 'ASDF12345',
+  }
+},
+```
+
+The configuration should be provided to the SSR process via environment variables. The usage of identity providers can also be set in the multi-channel configuration.
+
+Please visit [Single Sign-On (SSO)](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/sso.md) for PWA for further details.
+
 ---
 
 ### Why is the selected language lost after a page refresh?
@@ -62,3 +112,4 @@ An alternative idea for the PWA is setting the shop language based on the browse
 The PWA is intended to run as a Single Page Application without any additional page load or page refresh after the initial page load. In this scenario the compared products information is saved in the PWAs state management. Since this state management information is not persisted by default it gets lost with any page refresh. While other data will be re-fetched from the ICM server via REST API, the compared products are only saved on the client side and therefore lost.
 
 The browsers Local Storage could be a place to persist this information and re-fetch it after a page reload (e.g. via meta reducer localStorageSaveMeta). But this is currently not implemented.
+
