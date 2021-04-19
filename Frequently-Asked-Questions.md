@@ -10,6 +10,8 @@ kb_sync_latest_only
 
 [PWA Configuration](#pwa-configuration)
 
+[Testing the PWA](#pwa-testing)
+
 ## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
@@ -90,7 +92,7 @@ Additionally, the 'express-robots-txt' library is used in the express.js server 
 
 The PWA also uses the library '@ngx-meta/core' to set tags for title, description, robots, canonical links and open graph information in page headers.
 
-Please visit [Search Engine Optimization SEO](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/search-engine-optimization.md)] for further details.
+Please visit [Search Engine Optimization SEO](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/search-engine-optimization.md) for further details.
 
 ### Is Single Sign-On Supported in the PWA?
 
@@ -194,3 +196,26 @@ The Styling can be configured in the project's global `/src/themes/main.scss` fi
 #### Which Bootstrap Version Is in Use?
 
 The PWA is built on the latest version of Bootstrap 4, so the styling is based on Sass. Ng-bootstrap provides useful Bootstrap widgets that work best with the styling taken from the Responsive Starter Store.
+
+## Testing the PWA <a name="pwa-testing"></a>
+
+Please visit [Testing the PWA](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/testing.md) for further details.
+
+### Which Tests Are Available in the PWA?
+
+The PWA offers the capabilities for unit tests, module tests, integration tests and end-to-end tests. Unit tests display the behavior of a single unit of code, are very time efficient and should be used for most testing purposes. Module tests check the behavior when multiple components are connected. The integration tests run the application as a whole but mock out the ICM REST responses. Finally, the full end-to-end tests take the most time since nothing is mocked out and the PWA runs against the ICM.
+
+'Jest' is used for unit tests and module tests, while 'Cypress' is used for integration tests and end-to-end tests.
+
+### Where Are the Test Files Located?
+
+Unit  and module tests are closely located next to the production source code in the src folder. Integration tests and end-to-end tests are located in `cypress/integration/specs`, while the corresponding PageObjects can be found in `cypress/integration/pages`.
+
+### How Does the PWA Differ From Standard Angular Test Frameworks?
+
+Angular projects are setup by default with 'Jasmine' and 'Karma Runner' for unit and module tests as well as 'Protractor' for end-to-end tests.
+
+However, the PWA uses 'Jest' for unit and module tests. With 'Jest' no real browser has to be booted up as with 'Jasmine' or 'Karma Runner'. Additionally, 'Jest' offers an interactive command line interface and provides integrations for Visual Studio Code as well as functionality for Snapshot Testing.
+
+For end-to-end tests, 'Cypress' is used with a 'PageObject' pattern, as 'Protractor' tests are usually very fragile against network latency and offer limited functionalities. 'Cypress' on the other hand, runs directly in the browser, provides access to application internals and page snapshots for debugging.
+
