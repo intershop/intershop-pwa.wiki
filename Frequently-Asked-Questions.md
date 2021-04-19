@@ -163,6 +163,8 @@ The default language can be set simply by changing the order of the locales in t
 
 It is also possible to set the default locale dynamically by using the URL parameter lang when rewriting a URL.
 
+How to add a new language is described in [Configuration - Extend Locales](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/configuration.md#extend-locales).
+
 ### Is There Any Way to Extend the Logging?
 
 Yes, to make the `express.js` image log extended information to the console, supply the environment variable `LOGGING=true`. Please visit [Logging](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/logging.md) for further details.
