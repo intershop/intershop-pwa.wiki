@@ -12,6 +12,12 @@ kb_sync_latest_only
 
 [Testing the PWA](#pwa-testing)
 
+[CMS Integration](#cms-integration)
+
+[Headless Application Type](#headless-app-type)
+
+[Hybrid Approach](#hybrid-approach)
+
 ## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
@@ -179,7 +185,7 @@ Yes, pluralization is supported in the PWA. This requires changes to the localiz
 
 #### How to Generate Localization Files?
 
-Existing localization properties of the RSS can be converted to proper JSON files via a gradle plugin. 
+Existing localization properties of the RSS can be converted to proper JSON files via a gradle plugin.
 
 #### Is There a Way to Easily Keep the Localization Files Clean?
 
@@ -221,3 +227,62 @@ However, the PWA uses 'Jest' for unit and module tests. With 'Jest' no real brow
 
 For end-to-end tests, 'Cypress' is used with a 'PageObject' pattern, as 'Protractor' tests are usually very fragile against network latency and offer limited functionalities. 'Cypress' on the other hand, runs directly in the browser, provides access to application internals and page snapshots for debugging.
 
+## CMS Integration <a name="cms-integration"></a>
+
+### How to Integrate the CMS Resources Into the PWA?
+
+Calling the /cms resource lists all available CMS sub resources for the various CMS artifacts. Using the API shown below, a client can retrieve a composition of involved CMS objects. These must be interpreted and rendered by the client itself. This is done by mapping each element onto an Angular specific render component. Please visit [CMS Integration](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/cms-integration.md) for further details.
+
+### Is There Any Way to Use a Third Party CMS For the PWA?
+
+It should be possible to integrate an external third party CMS that provides its own REST API instead of the ICM CMS. Combinations would also be possible. If an external API needs to be integrated, the native Angular `httpClient` must be used for the REST calls instead of the PWAs `apiService`. Additionally, the mapping of the content needs to be handled in way that it fits to the external CMS. Please visit [CMS Integration](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/cms-integration.md) for further details.
+
+### Does the PWA Support URL Rewriting?
+
+Yes, the PWA supports URL rewriting by allowing to provide localized and SEO optimized URLs for categories and product detail pages. This feature is build on Angular's 'UrlMatcher' to parse routes and a custom pipe to generate them.
+
+Please visit [URL Rewriting](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/url-rewriting.md) for further details.
+
+## Headless Application Type <a name="headless-app-type"></a>
+
+Please visit [Concept - Headless Application Type - intershop.REST](https://confluence.intershop.de/display/ENFDEVDOC/Concept+-+Headless+Application+Type+-+intershop.REST) for further details.
+
+### What Are the Advantages Of the Headless Application Type?
+
+The headless application type is completely independent of the Responsive Starter Store. It supports B2C, B2B and mixed functionality via the REST API.
+
+However, it is not suitable for storefront setups that are using a hybrid approach.
+
+### How to Distinguish Between a B2B and B2C Shop If No User is Logged in?
+
+The intershop.REST application does not indicate whether an application is a B2C or B2B application. There is no such distinction anymore. It only matters how an application is used.
+
+Therefore, the REST client must be configured using feature toggles to determine whether the client acts as a B2C or B2B client.
+
+### Are There Plans To Add Functionality to Delete a Customer via the intershop.REST Framework?
+
+*Since the PWA version 7.10.20.x there is a new BACKOFFICE REST API that allows backoffice users to delete a customer via REST. (Is it now possible?)*
+
+For GDPR matters, the contact form can also be used by the end customer to request deletion of their own profile.
+
+## Hybrid Approach <a name="hybrid-approach"></a>
+
+Please visit [Hybrid Approach](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/hybrid-approach.md) for further details.
+
+### What Is the Hybrid Approach?
+
+The Hybrid Approach means, running Angular and the classic storefront in parallel and switching seamlessly between the two. For example, a customer might start shopping in the Angular PWA while the checkout process is handled by the classic storefront. After the checkout is complete, the Angular storefront takes over again.
+
+The main purpose of this approach is to enable the use of all PWA features while adding RSS features, since the PWA does not support all features available in the RSS.
+
+### How is It Decided Whether a Request Is a PWA or an ICM Request?
+
+A mapping table is used to decide whether an incoming request should be handled by the PWA or by the ICM.
+
+### Is it Possible to Use the Hybrid Approach With the Headless Application Type?
+
+No, the headless application type is not suitable for storefront setups that use the hybrid approach.
+
+### Is There a Way to Use RSS Features in the PWA?
+
+Yes, it is possible to move available RSS functionality to the Angular storefront by migration.
