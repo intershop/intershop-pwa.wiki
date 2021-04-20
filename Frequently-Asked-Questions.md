@@ -22,6 +22,12 @@ kb_sync_latest_only
 
 [Deployment Scenarios For Angular Applications](#deployment-scenarios)
 
+[State Management](#state-management)
+
+[Kubernetes](#kubernetes)
+
+[State Management](#state-management#)
+
 ## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
@@ -329,4 +335,62 @@ The default setup for the Intershop PWA is based on a browser-side rendering wit
 Service Workers are automatically installed into client device browsers after the first visit to the shop and take over all the handling of the application on the client side. After installation, the service worker effectively disables server-side rendering for clients and invokes all rendering on the client himself. Browsers and crawlers that do not support JavaScript execution also receive the pre-rendered page responses from the SSR process.
 
 ### How to Enable Service Workers?
+
 It is possible to enable service workers by running `node schematics/customization/service-worker true`. Please visit [Progressive Web App](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/progressive-web-app.md) for further details.
+
+## State Management <a name="state-management"></a>
+
+### How Does the PWA Manages States?
+
+Please visit [State Management](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/state-management.md) for further details on how the PWA manages it's states.
+
+### Is It Possible to Request and Manipulate Entity Collections?
+
+Yes, `@ngrx/entitiy` provides an API to manipulate and query entity collections.
+
+## Multi-Site Configuration
+
+Please visit [Multi-Site Handling](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/multi-site-handling.md) for further details.
+
+### Why Is Multi-Site Rendering Important?
+
+Thanks to multi-side rendering, it is possible to manage multiple sites with only one instance of the PWA and a reverse proxy running in front, instead of needing multiple PWA instances in combination with one nginx each. The PWA features means to dynamically configure ICM channel and application to determine the correct REST endpoint for each incoming top level request.
+
+2.11.2 When Is It Possible to Combine Multiples Sites in a PWA?
+It is possible to run multiple sites e.g. for multiple countries or brands with one PWA as long as the underlying feature set is very similar. Features for different sites, like certain B2B features, can be enabled and disabled via feature toggles.
+
+Please take a look at the documentation for [multi-site configuration for nginx on GitHub](https://github.com/intershop/intershop-pwa/blob/0.25.0/templates/docker-compose.yml#L32).
+
+If the feature set is significantly different for some sites, it is recommended to use multiple PWA instances.
+
+### Is It Possible to Create Multiple Pages With a Different Layout?
+
+Please take a look at the [PWA sources](https://github.com/intershop/intershop-pwa/blob/0.25.0/templates/docker-compose.yml#L32). The [styles/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/styles/pages) shows how the layout is done, while the [app/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/app/pages) shows how the pages and their components are created.
+
+## Kubernetes <a name="kubernetes"></a>
+
+### What Is The Suggested Underlying Stack?
+
+Intershop uses Kubernetes, an open-source platform that is used for containerized workloads and services. It provides a container-centric management environment and coordinates compute, networking and storage infrastructure on behalf of user workloads.
+
+This provides much of the simplicity of Platform as a Service with the flexibility of Infrastructure as a Service and enables portability between infrastructure providers.
+
+(Translated from the [Kubernetes Website](https://kubernetes.io/de/docs/concepts/overview/what-is-kubernetes/#wie-ist-kubernetes-eine-plattform))
+
+### Why Is It Necessary to Create Redundancy on PWA Level?
+
+It is recommended to run three Kubernetes pods, each deploying a PWA instance, to ensure the reliability and also no downtimes during update processes.
+
+### How Does the PWA Optimize Costs?
+
+The recommended way is to run one PWA in three Kubernetes pods. This approach is also scalable later on.
+
+## Third Party Services <a name="third party"></a>
+
+### Is It Possible to Integrate an Adobe AEM Connector Into the PWA?
+
+Currently, there is no solution for this and there are no plans to implement such a connector for newer versions of the PWA.
+
+### Is It Possible to Use Akamai For Caching?
+
+There are plans to include Akamai support in the future, but there is no release date yet. The PWA team will consider feedback on this.
