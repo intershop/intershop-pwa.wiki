@@ -20,6 +20,8 @@ kb_sync_latest_only
 
 [Demo Servers](#demo-server)
 
+[Deployment Scenarios For Angular Applications](#deployment-scenarios)
+
 ## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
@@ -314,3 +316,17 @@ Yes, the default deployment of the PWA uses this feature. To enable it, set the 
 
 After the Angular Universal pre-rendering is complete, all URLs referring to the ICM in use are replaced with URLs to the proxy.
 
+## Deployment Scenarios For Angular Applications <a name="deployment-scenarios"></a>
+
+Please visit [Deployment Scenarios for Angular Applications](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/deployment-angular.md) for further details.
+
+### What Type Of Deployment does the PWA use?
+
+The default setup for the Intershop PWA is based on a browser-side rendering with on-demand server-side pre-rendering. The Angular Universal package is used for this. In addition to the client-side application, a server-side application is build. Its distribution is executed in a node environment. The server.js executable handles client requests on the server and pre-renders the content of the site. This way, the initial page response is mostly prepared and can be quickly displayed on the client side while the client-side application is booting up.
+
+### What are Service Workers?
+
+Service Workers are automatically installed into client device browsers after the first visit to the shop and take over all the handling of the application on the client side. After installation, the service worker effectively disables server-side rendering for clients and invokes all rendering on the client himself. Browsers and crawlers that do not support JavaScript execution also receive the pre-rendered page responses from the SSR process.
+
+### How to Enable Service Workers?
+It is possible to enable service workers by running `node schematics/customization/service-worker true`. Please visit [Progressive Web App](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/progressive-web-app.md) for further details.
