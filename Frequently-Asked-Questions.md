@@ -18,6 +18,8 @@ kb_sync_latest_only
 
 [Hybrid Approach](#hybrid-approach)
 
+[Demo Servers](#demo-server)
+
 ## General Questions <a name="general-questions"></a>
 
 ### What Is the Intershop PWA and What Are Its Components?
@@ -286,3 +288,29 @@ No, the headless application type is not suitable for storefront setups that use
 ### Is There a Way to Use RSS Features in the PWA?
 
 Yes, it is possible to move available RSS functionality to the Angular storefront by migration.
+
+## Demo Servers <a name="demo-server"></a>
+
+### Is There a Demo Server For the PWA?
+
+Yes, there is a demo server for the PWA. Please visit [Reference - Demo Server for Intershop PWA](https://confluence.intershop.de/display/ENFDEVDOC/Reference+-+Demo+Server+for+Intershop+PWA) for further details.
+
+### What Are the Steps to Set Up a Local Demo Server?
+
+Please take a look at the [Guide - Quick Project Setup](https://confluence.intershop.de/display/ENFDEVDOC/Guide+-+Quick+Project+Setup) and [Support Article - How To Deploy a PWA Demo Server in Production Mode](https://confluence.intershop.de/display/ENFDEVDOC/Support+Article+-+How+To+Deploy+a+PWA+Demo+Server+in+Production+Mode).
+
+Please visit [Building Blocks of the Intershop PWA Public Deployment](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/pwa-building-blocks.md) for further details.
+
+### PWA Demo Server in Production Mode
+
+#### What Are the Advantages of Nginx and Server Side Rendering?
+
+Nginx enables easy caching of PWA server-side rendering responses, integration of the PageSpeed Module to access browser optimizations, and handling of multiple channels via URL parameters in conjunction with server-side rendering. Additionally, compression for downstream services becomes highly customizable. The Device type detection is able to ensure correct pre-rendering for a specific incoming user agent.
+
+The server-rendering additionally improves SEO, enables safe and dynamic configuration of the PWA through URL parameters and the dynamic integration of specific RSS pages. Please visit [Hybrid Approach](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/hybrid-approach.md) for further details on the integration of specific RSS pages.
+
+#### Is It Possible to Hide the ICM Backend?
+Yes, the default deployment of the PWA uses this feature. To enable it, set the `PROXY_ICM` environment variable on the SSR container to a new URL. This way, traffic is routed trough a SSR container instead of being routed directly to the ICM. The express.js server proxies the requests.
+
+After the Angular Universal pre-rendering is complete, all URLs referring to the ICM in use are replaced with URLs to the proxy.
+
