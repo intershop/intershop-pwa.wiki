@@ -104,9 +104,9 @@ To get an overview of the CMS integration into the Intershop Progressive Web App
 
 The PWA improves SEO by using Universal for pre-rendering complete pages. This way, the PWA is able to respond to web crawlers with full indexable page responses.
 
-Additionally, the 'express-robots-txt' library is used in the express.js server to provide a response to `robots.txt` for web crawlers.
+Additionally, the `express-robots-txt´ library is used in the express.js server to provide a response to `robots.txt` for web crawlers.
 
-The PWA also uses the library '@ngx-meta/core' to set tags for title, description, robots, canonical links and open graph information in page headers.
+The PWA also uses the library `@ngx-meta/core` to set tags for title, description, robots, canonical links and open graph information in page headers.
 
 Please visit [Search Engine Optimization SEO](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/search-engine-optimization.md) for further details.
 
