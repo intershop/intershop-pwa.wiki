@@ -143,7 +143,7 @@ Handling the preferred language of a user is currently not implemented in the PW
 
 While setting a preferred language on the registration page and changing the preferred language in the profile would work handling the language switching itself on login had some problems especially with the checkout login (internal issue ISREST-891). For this reason and for further considerations of the preferred language handling in language specific Multi-Site installations this functionality was not finished yet.
 
-An alternative idea for the PWA is setting the shop language based on the browsers language settings (see #104).
+An alternative idea for the PWA is setting the shop language based on the browsers language settings (see [#104](https://github.com/intershop/intershop-pwa/issues/104)).
 
 ### Why are compared products lost after a page refresh?
 
