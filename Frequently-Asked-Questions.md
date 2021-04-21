@@ -44,7 +44,7 @@ The Intershop Progressive Web App is under continuous development. To get an ove
 
 ### How to Migrate to a Newer Version of the PWA?
 
-To get an overview of PWA migration, please visit [Support Article - PWA Migration Guide](https://confluence.intershop.de/display/ENFDEVDOC/Overview+-+Intershop+Progressive+Web+App+Feature+Lists).
+To get an overview of PWA migration, please visit [Support Article - PWA Migration Guide](https://confluence.intershop.de/display/ENFDEVDOC/Support+Article+-+PWA+Migration+Guide).
 
 ### What to Do If a Bug Occurs in the PWA?
 
