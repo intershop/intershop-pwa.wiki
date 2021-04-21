@@ -48,7 +48,7 @@ To get an overview of PWA migration, please visit [Support Article - PWA Migrati
 
 ### What to Do If a Bug Occurs in the PWA?
 
-First of all, please check the Intershop Progressive Web App Feature List [Overview - Intershop Progressive Web App Feature Lists](https://confluence.intershop.de/pages/viewpage.action?pageId=181155504). If this does not help, please contact the Intershop support by opening a ticket for the bug.
+First of all, please check the Intershop Progressive Web App Feature List [Feature List - Intershop Progressive Web App 0.29 (EN)](https://confluence.intershop.de/pages/viewpage.action?pageId=186336495). If this does not help, please contact the Intershop support by opening a ticket for the bug.
 
 ### What Are the System Requirements For the Intershop Progressive Web App?
 The system requirements for multiple different versions of the Intershop Progressive Web App can be found at [Overview - Intershop Progressive Web App System Requirements](https://confluence.intershop.de/display/ENFDEVDOC/Overview+-+Intershop+Progressive+Web+App+System+Requirements).
