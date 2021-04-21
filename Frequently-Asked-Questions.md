@@ -129,7 +129,7 @@ identityProviders: {
 
 The configuration should be provided to the SSR process via environment variables. The usage of identity providers can also be set in the multi-channel configuration.
 
-Please visit [Single Sign-On (SSO)](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/sso.md) for PWA for further details.
+Please visit [Single Sign-On (SSO) for PWA](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/sso.md) for PWA for further details.
 
 ### Why is the selected language lost after a page refresh?
 
