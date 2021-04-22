@@ -346,7 +346,7 @@ Please visit [State Management](https://github.com/intershop/intershop-pwa/blob/
 
 ### Is It Possible to Request and Manipulate Entity Collections?
 
-Yes, `@ngrx/entitiy` provides an API to manipulate and query entity collections.
+Yes, '@ngrx/entitiy' provides an API to manipulate and query entity collections.
 
 ## Multi-Site Configuration
 
