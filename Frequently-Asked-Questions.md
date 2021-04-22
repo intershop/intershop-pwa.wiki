@@ -271,7 +271,7 @@ Therefore, the REST client must be configured using feature toggles to determine
 
 ### Are There Plans To Add Functionality to Delete a Customer via the intershop.REST Framework?
 
-*Since the PWA version 7.10.20.x there is a new BACKOFFICE REST API that allows backoffice users to delete a customer via REST. (Is it now possible?)*
+Since the PWA version 7.10.20.x there is a new BACKOFFICE REST API that allows backoffice users to delete a customer via REST.
 
 For GDPR matters, the contact form can also be used by the end customer to request deletion of their own profile.
 
