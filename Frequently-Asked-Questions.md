@@ -223,7 +223,7 @@ Please visit [Testing the PWA](https://github.com/intershop/intershop-pwa/blob/d
 
 The PWA offers the capabilities for unit tests, module tests, integration tests and end-to-end tests. Unit tests display the behavior of a single unit of code, are very time efficient and should be used for most testing purposes. Module tests check the behavior when multiple components are connected. The integration tests run the application as a whole but mock out the ICM REST responses. Finally, the full end-to-end tests take the most time since nothing is mocked out and the PWA runs against the ICM.
 
-'Jest' is used for unit tests and module tests, while 'Cypress' is used for integration tests and end-to-end tests.
+[Jest](https://jestjs.io/) is used for unit tests and module tests, while [Cypress](https://www.cypress.io/) is used for integration tests and end-to-end tests.
 
 ### Where Are the Test Files Located?
 
