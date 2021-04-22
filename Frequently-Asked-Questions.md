@@ -24,6 +24,8 @@ kb_sync_latest_only
 
 [State Management](#state-management)
 
+[Multi-Site Configuration](#multi-site-configuration)
+
 [Kubernetes](#kubernetes)
 
 [State Management](#state-management#)
@@ -348,7 +350,7 @@ Please visit [State Management](https://github.com/intershop/intershop-pwa/blob/
 
 Yes, '@ngrx/entitiy' provides an API to manipulate and query entity collections.
 
-## Multi-Site Configuration
+## Multi-Site Configuration <a name="multi-site-configuration"></a>
 
 Please visit [Multi-Site Handling](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/multi-site-handling.md) for further details.
 
