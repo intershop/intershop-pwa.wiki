@@ -28,7 +28,7 @@ kb_sync_latest_only
 
 [Kubernetes](#kubernetes)
 
-[State Management](#state-management#)
+[Third Party Services](#third-party)
 
 ## General Questions <a name="general-questions"></a>
 
@@ -387,7 +387,7 @@ It is recommended to run three Kubernetes pods, each deploying a PWA instance, t
 
 The recommended way is to run one PWA in three Kubernetes pods. This approach is also scalable later on.
 
-## Third Party Services <a name="third party"></a>
+## Third Party Services <a name="third-party"></a>
 
 ### Is It Possible to Integrate an Adobe AEM Connector Into the PWA?
 
