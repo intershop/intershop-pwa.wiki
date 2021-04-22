@@ -365,7 +365,7 @@ If the feature set is significantly different for some sites, it is recommended 
 
 ### Is It Possible to Create Multiple Pages With a Different Layout?
 
-Please take a look at the [PWA sources](https://github.com/intershop/intershop-pwa/blob/0.25.0/templates/docker-compose.yml#L32). The [styles/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/styles/pages) shows how the layout is done, while the [app/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/app/pages) shows how the pages and their components are created.
+Please take a look at the [PWA sources](https://github.com/intershop/intershop-pwa/tree/develop/src). The [styles/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/styles/pages) shows how the layout is done, while the [app/pages folder](https://github.com/intershop/intershop-pwa/tree/develop/src/app/pages) shows how the pages and their components are created.
 
 ## Kubernetes <a name="kubernetes"></a>
 
