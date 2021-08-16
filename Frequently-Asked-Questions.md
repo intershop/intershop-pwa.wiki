@@ -157,6 +157,18 @@ The browsers Local Storage could be a place to persist this information and re-f
 
 Please visit [Configuration](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/configuration.md) for further details.
 
+### What happened to my `environment.local.ts` since PWA 1.0?
+
+After upgrading to PWA 1.0 I get errors when trying to use my local PWA configuration in Angular CLI tooling. Errors like:
+```
+Error: Configuration 'local' is not set in the workspace.
+```
+```
+Type '{ defaultDeviceType: "desktop"; icmBaseURL: string; icmChannel: string; theme: string; features: ("compare" | "rating" | "recently" | "advancedVariationHandling" | "businessCustomerRegistration" | ... 8 more ... | "wishlists")[]; ... 22 more ...; dataRetention: DataRetentionPolicy; }' is not assignable to type 'Environment'.
+  Object literal may only specify known properties, and 'theme' does not exist in type 'Environment'.
+```
+are hints that the underlying environment model has changed and your configuration is not assignment compatible anymore. As stated in [Development Environment - Development Server](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/development.md#development-server), please use `environment.development.ts` for all local dev environment deviations from production configuration.
+
 ### Is It Possible to Perform Configurations During Runtime?
 
 Yes, it is possible to perform some configurations during runtime. The default values of these runtime settings can be set via the `environment.ts` file. These settings can be overridden by NgRx during runtime.
