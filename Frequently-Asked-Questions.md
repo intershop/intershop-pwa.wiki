@@ -167,7 +167,7 @@ Error: Configuration 'local' is not set in the workspace.
 Type '{ defaultDeviceType: "desktop"; icmBaseURL: string; icmChannel: string; theme: string; features: ("compare" | "rating" | "recently" | "advancedVariationHandling" | "businessCustomerRegistration" | ... 8 more ... | "wishlists")[]; ... 22 more ...; dataRetention: DataRetentionPolicy; }' is not assignable to type 'Environment'.
   Object literal may only specify known properties, and 'theme' does not exist in type 'Environment'.
 ```
-are hints that the underlying environment model has changed and your configuration is not assignment compatible anymore. As stated in [Development Environment - Development Server](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/development.md#development-server), please use `environment.development.ts` for all local dev environment deviations from production configuration.
+are hints that the underlying environment model has changed and your configuration is not assignment compatible anymore. As stated in [Development Environment - Development Server](https://github.com/intershop/intershop-pwa/blob/develop/docs/guides/development.md#development-server), please use `environment.development.ts` for all local dev environment deviations from production configuration.
 
 ### Is It Possible to Perform Configurations During Runtime?
 
