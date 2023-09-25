@@ -4,4 +4,4 @@ Overview of current project development.
 
 [PWA URL Rewriting](./PWA-URL-Rewriting)
 
-[Multi Channel Context Routing](./Multi-Channel-Context-Routing.md)
+[Multi Channel Context Routing](./Multi-Channel-Context-Routing)
