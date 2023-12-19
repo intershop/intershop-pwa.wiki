@@ -46,14 +46,14 @@ The Intershop Progressive Web App is under continuous development. To get an ove
 
 ### How to Migrate to a Newer Version of the PWA?
 
-To get an overview of PWA migration, please visit [Support Article - PWA Migration Guide](https://confluence.intershop.de/display/ENFDEVDOC/Support+Article+-+PWA+Migration+Guide).
+To get an overview of PWA migration, please visit [Support Article - PWA Migration Guide](https://knowledge.intershop.com/kb/index.php/Display/Q30014).
 
 ### What to Do If a Bug Occurs in the PWA?
 
-First of all, please check the Intershop Progressive Web App Feature List [Overview - Intershop Progressive Web App Feature Lists](https://confluence.intershop.de/display/ENFDEVDOC/Overview+-+Intershop+Progressive+Web+App+Feature+Lists). If this does not help, please contact the Intershop support by opening a ticket for the bug.
+First of all, please check the Intershop Progressive Web App Feature List [Overview - Intershop Progressive Web App Feature Lists](https://knowledge.intershop.com/kb/index.php/Display/2872A4). If this does not help, please contact the Intershop support by opening a ticket for the bug.
 
 ### What Are the System Requirements For the Intershop Progressive Web App?
-The system requirements for multiple different versions of the Intershop Progressive Web App can be found at [Overview - Intershop Progressive Web App System Requirements](https://confluence.intershop.de/display/ENFDEVDOC/Overview+-+Intershop+Progressive+Web+App+System+Requirements).
+The system requirements for multiple different versions of the Intershop Progressive Web App can be found at [Overview - Intershop Progressive Web App System Requirements](https://knowledge.intershop.com/kb/index.php/Display/28708B).
 
 ### Which Payment Methods and Connectors Are Supported in the PWA?
 
@@ -61,7 +61,7 @@ The PWA supports the Concardis-Payment-Connector.
 
 All payment methods that do not rely on their own user interface, such as PayPal, should work. However, for credit cards, further customization to the project are necessary.
 
-Please visit [Public Release note - Concardis Service Connector 1](https://confluence.intershop.de/display/ENFDEVDOC/Public+Release+Note++-++Concardis+Service+Connector+1) and [Overview - Intershop Progressive Web App System Requirements](https://confluence.intershop.de/display/ENFDEVDOC/Overview+-+Intershop+Progressive+Web+App+System+Requirements) for further details on the available payment methods in the PWA.
+Please visit [Public Release Note - Concardis Service Connector 1](https://knowledge.intershop.com/kb/index.php/Display/29135S) and [Overview - Intershop Progressive Web App System Requirements](https://knowledge.intershop.com/kb/index.php/Display/28708B) for further details on the available payment methods in the PWA.
 
 ### How to Setup the PWA on a Local Machine?
 
@@ -269,7 +269,7 @@ Please visit [URL Rewriting](https://github.com/intershop/intershop-pwa/blob/dev
 
 ## Headless Application Type <a name="headless-app-type"></a>
 
-Please visit [Concept - Headless Application Type - intershop.REST](https://confluence.intershop.de/display/ENFDEVDOC/Concept+-+Headless+Application+Type+-+intershop.REST) for further details.
+Please visit [Concept - Headless Application Type - intershop.REST](https://knowledge.intershop.com/kb/index.php/Display/2965H9) for further details.
 
 ### What Are the Advantages Of the Headless Application Type?
 
@@ -315,11 +315,11 @@ Yes, it is possible to move available RSS functionality to the Angular storefron
 
 ### Is There a Demo Server For the PWA?
 
-Yes, there is a demo server for the PWA. Please visit [Reference - Demo Server for Intershop PWA](https://confluence.intershop.de/display/ENFDEVDOC/Reference+-+Demo+Server+for+Intershop+PWA) for further details.
+Yes, there is a demo server for the PWA. Please visit [Reference - Demo Server for Intershop PWA](https://knowledge.intershop.com/kb/index.php/Display/28739E) for further details.
 
 ### What Are the Steps to Set Up a Local Demo Server?
 
-Please take a look at the [Guide - Quick Project Setup](https://confluence.intershop.de/display/ENFDEVDOC/Guide+-+Quick+Project+Setup) and [Support Article - How To Deploy a PWA Demo Server in Production Mode](https://confluence.intershop.de/display/ENFDEVDOC/Support+Article+-+How+To+Deploy+a+PWA+Demo+Server+in+Production+Mode).
+Please take a look at the [Guide - Quick Project Setup](https://knowledge.intershop.com/kb/index.php/Display/L28731) and [Support Article - How To Deploy a PWA Demo Server in Production Mode](https://knowledge.intershop.com/kb/index.php/Display/294Y34).
 
 Please visit [Building Blocks of the Intershop PWA Public Deployment](https://github.com/intershop/intershop-pwa/blob/develop/docs/concepts/pwa-building-blocks.md) for further details.
 
