@@ -4,7 +4,7 @@ kb_pwa
 kb_everyone
 kb_sync_latest_only
 -->
-[General  Questions](#general-questions)
+[General Questions](#general-questions)
 
 [PWA Functionality](#pwa-functionality)
 
